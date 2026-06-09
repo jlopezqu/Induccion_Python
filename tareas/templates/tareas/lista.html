@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ app }}</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f4f6f9;
+        color: #1a1a2e;
+        min-height: 100vh;
+      }
+
+      .navbar {
+        background: #1a1a2e;
+        padding: 0 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 56px;
+      }
+      .navbar-brand {
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .navbar-brand span {
+        color: #7c6af7;
+      }
+      .navbar-links {
+        display: flex;
+        gap: 8px;
+      }
+      .nav-btn {
+        padding: 6px 14px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .nav-btn-ghost {
+        background: transparent;
+        color: #a8b2c8;
+      }
+      .nav-btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+      }
+      .nav-btn-primary {
+        background: #7c6af7;
+        color: #fff;
+      }
+      .nav-btn-primary:hover {
+        background: #6a58e0;
+      }
+
+      .container {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem;
+      }
+
+      .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+      }
+      .page-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #1a1a2e;
+      }
+      .page-subtitle {
+        font-size: 13px;
+        color: #6b7280;
+        margin-top: 2px;
+      }
+
+      .filter-bar {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 1.25rem;
+      }
+      .filter-btn {
+        padding: 5px 14px;
+        border-radius: 20px;
+        border: 0.5px solid #d1d5db;
+        background: #fff;
+        font-size: 12px;
+        color: #374151;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.15s;
+      }
+      .filter-btn:hover {
+        background: #f3f4f6;
+      }
+      .filter-btn.active {
+        background: #7c6af7;
+        border-color: #7c6af7;
+        color: #fff;
+      }
+
+      .tarea-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .tarea-card {
+        background: #fff;
+        border: 0.5px solid #e2e6ea;
+        border-radius: 12px;
+        padding: 1rem 1.25rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        transition: border-color 0.15s;
+      }
+      .tarea-card:hover {
+        border-color: #a5b4fc;
+      }
+      .tarea-card.completada {
+        opacity: 0.6;
+      }
+
+      .check-circle {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 2px solid #d1d5db;
+        flex-shrink: 0;
+        margin-top: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: all 0.15s;
+        cursor: pointer;
+      }
+      .check-circle:hover {
+        border-color: #7c6af7;
+        background: #ede9fe;
+      }
+      .check-circle.done {
+        background: #16a34a;
+        border-color: #16a34a;
+      }
+      .check-circle.done::after {
+        content: "";
+        width: 5px;
+        height: 9px;
+        border: 2px solid #fff;
+        border-top: none;
+        border-left: none;
+        transform: rotate(45deg) translateY(-1px);
+      }
+
+      .tarea-body {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .tarea-titulo {
+        font-size: 15px;
+        font-weight: 600;
+        color: #1a1a2e;
+        margin-bottom: 4px;
+      }
+      .tarea-card.completada .tarea-titulo {
+        text-decoration: line-through;
+        color: #9ca3af;
+      }
+      .tarea-desc {
+        font-size: 13px;
+        color: #6b7280;
+        margin-bottom: 8px;
+        line-height: 1.5;
+      }
+      .tarea-meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .badge-alta {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .badge-media {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .badge-baja {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .badge-completada {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .badge-pendiente {
+        background: #fef3c7;
+        color: #92400e;
+      }
+
+      .tarea-fecha {
+        font-size: 11px;
+        color: #9ca3af;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 3rem 1rem;
+        background: #fff;
+        border: 0.5px solid #e2e6ea;
+        border-radius: 12px;
+      }
+      .empty-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #374151;
+      }
+      .empty-sub {
+        font-size: 13px;
+        color: #9ca3af;
+        margin-top: 4px;
+      }
+      .empty-cta {
+        display: inline-block;
+        margin-top: 16px;
+        padding: 8px 20px;
+        background: #7c6af7;
+        color: #fff;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <span class="navbar-brand">gestor<span>.tareas</span></span>
+      <div class="navbar-links">
+        <a href="{% url 'tareas_pendientes' %}" class="nav-btn nav-btn-ghost"
+          >Pendientes</a
+        >
+        <a href="{% url 'tareas_api' %}" class="nav-btn nav-btn-ghost">JSON</a>
+        <a href="{% url 'crear_tarea' %}" class="nav-btn nav-btn-primary"
+          >+ Nueva tarea</a
+        >
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">
+            {% if titulo_seccion %}{{ titulo_seccion }}{% else %}Todas las
+            tareas{% endif %}
+          </h1>
+          <p class="page-subtitle">{{ app }}</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <a
+          href="{% url 'listar_tareas' %}"
+          class="filter-btn {% if not titulo_seccion %}active{% endif %}"
+        >
+          Todas
+        </a>
+        <a
+          href="{% url 'tareas_pendientes' %}"
+          class="filter-btn {% if titulo_seccion %}active{% endif %}"
+        >
+          Pendientes
+        </a>
+      </div>
+
+      <div class="tarea-list">
+        {% for tarea in tareas %}
+        <div class="tarea-card {% if tarea.completada %}completada{% endif %}">
+          {% if tarea.completada %}
+          <span class="check-circle done"></span>
+          {% else %}
+          <a
+            href="{% url 'completar_tarea' tarea.id %}"
+            class="check-circle"
+            title="Marcar como completada"
+          ></a>
+          {% endif %}
+
+          <div class="tarea-body">
+            <div class="tarea-titulo">{{ tarea.titulo }}</div>
+            {% if tarea.descripcion %}
+            <div class="tarea-desc">{{ tarea.descripcion }}</div>
+            {% endif %}
+            <div class="tarea-meta">
+              {% if tarea.completada %}
+              <span class="badge badge-completada">Completada</span>
+              {% else %}
+              <span class="badge badge-pendiente">Pendiente</span>
+              {% endif %} {% if tarea.prioridad == 'alta' %}
+              <span class="badge badge-alta">▲ Alta</span>
+              {% elif tarea.prioridad == 'media' %}
+              <span class="badge badge-media">▶ Media</span>
+              {% elif tarea.prioridad == 'baja' %}
+              <span class="badge badge-baja">▼ Baja</span>
+              {% endif %}
+              <span class="tarea-fecha"
+                >{{ tarea.creada_en|date:"d M Y, H:i" }}</span
+              >
+            </div>
+          </div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+          <div class="empty-title">No hay tareas aqui</div>
+          <div class="empty-sub">Crea tu primera tarea para empezar</div>
+          <a href="{% url 'crear_tarea' %}" class="empty-cta">+ Crear tarea</a>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </body>
+</html>
